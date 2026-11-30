@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d090e">
+  <meta name="description" content="Iris, software developer and founder of StromStudios. Explore Infinity Fusion Center, Axis, Koharu and my work in security, infrastructure and robotics." data-es-content="Iris, desarrolladora y fundadora de StromStudios. Descubre Infinity Fusion Center, Axis, Koharu y mis proyectos de seguridad, infraestructura y robótica.">
+  <meta property="og:title" content="Iris · Portfolio" data-es-content="Iris · Portafolio">
+  <meta property="og:description" content="StromStudios, Infinity Fusion Center, Axis and the projects of Iris." data-es-content="StromStudios, Infinity Fusion Center, Axis y los proyectos de Iris.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://iriss-dev.github.io/portfolio/assets/strom-poster.webp">
+  <link rel="icon" href="assets/iris-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/eclipse.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <title data-es="Iris · Portafolio">Iris · Portfolio</title>
+  <script type="module" src="main.js"></script>
+</head>
+<body id="inicio">
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32"><path d="M16 1.5 19.8 12.2 30.5 16 19.8 19.8 16 30.5 12.2 19.8 1.5 16 12.2 12.2Z"/><path d="M7.7 7.7 24.3 24.3M24.3 7.7 7.7 24.3"/><circle cx="16" cy="16" r="3.4"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.4 1.5-4.4-2.5-6.2-3m12.4 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0 0-3.5s-1.1-.4-3.7 1.4a13.5 13.5 0 0 0-6.8 0C6 1.3 4.9 1.7 4.9 1.7a4.8 4.8 0 0 0 0 3.5 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7A3.4 3.4 0 0 0 9 18.1V22"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.44.89-.61 1.28a18.3 18.3 0 0 0-5.63 0 13 13 0 0 0-.62-1.28 19.7 19.7 0 0 0-4.89 1.53C.59 8.95-.24 13.4.18 17.8a19.9 19.9 0 0 0 6 3.03c.48-.64.91-1.33 1.28-2.05-.7-.26-1.37-.59-2.01-.97l.49-.38c3.88 1.79 8.09 1.79 11.93 0l.5.38c-.64.38-1.32.71-2.03.98.37.72.8 1.4 1.28 2.04a19.9 19.9 0 0 0 6-3.03c.49-5.1-.83-9.5-3.3-13.43ZM8.02 15.08c-1.17 0-2.12-1.06-2.12-2.35s.93-2.36 2.12-2.36c1.19 0 2.14 1.07 2.12 2.36 0 1.29-.94 2.35-2.12 2.35Zm7.96 0c-1.17 0-2.12-1.06-2.12-2.35s.93-2.36 2.12-2.36c1.19 0 2.14 1.07 2.12 2.36 0 1.29-.93 2.35-2.12 2.35Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.3 7-9.5V5l-7-3-7 3v7.5C5 18.7 12 22 12 22Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 12v10m4.5-17.5-9 5"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 7V5a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v14a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 14.2A9 9 0 0 1 9.8 3.1 9 9 0 1 0 20.9 14.2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.2-8.8 9.4-8.8 9.4s-8.8-5.2-8.8-9.4A4.5 4.5 0 0 1 12 7.6a4.5 4.5 0 0 1 8.8 1.2Z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#contenido" data-es="Saltar al contenido">Skip to content</a>
+  <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="nav-inner">
+      <a class="wordmark" href="#inicio" aria-label="Iris, home" data-es-aria-label="Iris, inicio"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>IRIS<span class="wordmark-period">.</span></span></a>
+      <nav id="site-nav" aria-label="Main navigation" data-es-aria-label="Navegación principal">
+        <a href="#sobre-mi" aria-current="location" data-es="Sobre mí">About</a>
+        <a href="#stromstudios" data-es="Estudio">Studio</a>
+        <a href="#proyectos" data-es="Proyectos">Projects</a>
+        <a href="#ingenieria" data-es="Ingeniería">Engineering</a>
+        <a href="#koharu">Koharu</a>
+        <a href="#repertorio">GitHub</a>
+        <a class="mobile-contact" href="#contacto" data-es="Contacto">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="locale-switch" role="group" aria-label="Language" data-es-aria-label="Idioma">
+          <button type="button" data-language="en" lang="en" aria-label="EN English" aria-pressed="true">EN</button>
+          <button type="button" data-language="es" lang="es" aria-label="ES Español" aria-pressed="false">ES</button>
+        </div>
+        <button class="icon-button motion-button" type="button" aria-label="Pause animations" aria-pressed="false" title="Pause animations"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <a class="nav-contact" href="#contacto" data-es="Contacto">Contact</a>
+        <button class="icon-button menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="sobre-mi" class="iris-intro" aria-labelledby="about-heading">
+      <div class="hero-border" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="wrap intro-inner">
+        <div class="intro-copy">
+          <div class="intro-byline">
+            <img src="assets/avatar.webp" alt="Iris’s GitHub avatar" data-es-alt="Avatar de Iris en GitHub" width="56" height="56">
+            <p class="eyebrow"><span class="small-rule"></span><span>@IRISS-DEV</span></p>
+          </div>
+          <h1 id="about-heading"><span data-es="Soy">I’m</span> <em>Iris.</em></h1>
+          <p data-es="Soy desarrolladora y fundadora de StromStudios. Hago evaluaciones de seguridad autorizadas y construyo defensas para sistemas y comunidades. También trabajo con firmware, robótica y juegos en Roblox.">I’m a developer and the founder of StromStudios. I carry out authorized security assessments and build defenses for systems and communities. I also work on firmware, robotics and Roblox games.</p>
+          <p data-es="Lo que encuentro al evaluar un sistema me ayuda a diseñar mejores controles. Me importa que puedan ponerse a prueba y que sus registros ayuden a entender qué pasó.">What I find during an assessment helps me design better controls. I want those controls to be testable and their logs to help people understand what happened.</p>
+          <ul class="chips" aria-label="Programming languages I work with" data-es-aria-label="Lenguajes de programación con los que trabajo"><li>Rust</li><li>C</li><li>C++</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Luau</li><li>Bash</li><li>SQL</li><li>x86-64 ASM</li></ul>
+          <div class="actions">
+            <a class="button button-primary" href="#stromstudios" data-es="Conocer StromStudios">Explore StromStudios</a>
+            <a class="button button-ghost" href="https://github.com/iriss-dev"><svg aria-hidden="true"><use href="#i-github"/></svg><span data-es="Mi GitHub">My GitHub</span></a>
+            <a class="text-link" href="#ingenieria" data-es="Cómo trabajo">How I work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero studio-hero" id="stromstudios" aria-labelledby="studio-title">
+      <div class="hero-scene" aria-hidden="true">
+        <video class="studio-film" muted loop playsinline preload="none" data-src="assets/strom-reactor.mp4" aria-hidden="true"></video>
+      </div>
+      <div class="hero-grade" aria-hidden="true"></div>
+      <div class="studio-sweep" aria-hidden="true"></div>
+      <canvas class="embers" aria-hidden="true"></canvas>
+      <div class="hero-border" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="small-rule"></span> <span data-es="IRIS · FUNDADORA Y DESARROLLADORA">IRIS · FOUNDER &amp; DEVELOPER</span></p>
+          <div class="studio-lockup">
+            <img class="studio-logo" src="assets/strom-mark.webp" alt="" width="100" height="100">
+            <h2 id="studio-title">Strom<span>Studios</span></h2>
+          </div>
+          <p class="hero-sub" data-es="Mi estudio independiente de juegos y software.">My independent game and software studio.</p>
+          <p class="hero-description" data-es="Fundé StromStudios en 2021. Aquí creamos Infinity Fusion Center, un mundo multijugador en Roblox, y Axis, una plataforma que protege comunidades de Discord.">I founded StromStudios in 2021. It’s home to Infinity Fusion Center, our multiplayer Roblox world, and Axis, our security platform for Discord communities.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#ifc" data-es="Explorar Infinity Fusion Center">Explore Infinity Fusion Center</a>
+            <a class="button button-ghost" href="#axis"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-es="Conocer Axis">Explore Axis</span></a>
+          </div>
+        </div>
+        <aside class="discord-card" aria-labelledby="discord-heading">
+          <div class="discord-eyebrow"><svg aria-hidden="true"><use href="#i-discord"/></svg><h3 id="discord-heading" data-es="Discord de StromStudios">StromStudios Discord</h3></div>
+          <dl class="discord-counts">
+            <div><dt data-es="Miembros">Members</dt><dd id="discord-members">—</dd></div>
+            <div><dt><span class="online-dot" aria-hidden="true"></span><span data-es="En línea">Online</span></dt><dd id="discord-online">—</dd></div>
+          </dl>
+          <p class="discord-status" id="discord-status" role="status">Checking Discord…</p>
+          <a class="button discord-button" href="https://discord.gg/QqYvfJcTqd"><svg aria-hidden="true"><use href="#i-discord"/></svg><span data-es="Unirme al servidor">Join the Discord server</span></a>
+        </aside>
+      </div>
+      <a class="hero-scroll" href="#proyectos"><span class="scroll-line" aria-hidden="true"></span><span data-es="Explora el estudio">Explore the studio</span></a>
+    </section>
+
+    <div class="index-strip">
+      <div class="wrap index-links">
+        <a href="#ifc"><svg aria-hidden="true"><use href="#i-cube"/></svg><span><strong>Infinity Fusion Center</strong><small data-es="Experiencia multijugador en Roblox">Multiplayer Roblox experience</small></span></a>
+        <a href="#axis"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Axis</strong><small data-es="Seguridad para Discord">Security for Discord</small></span></a>
+        <a href="#koharu"><svg aria-hidden="true"><use href="#i-heart"/></svg><span><strong>Koharu</strong><small data-es="Un rincón acogedor para Discord">A cozy corner for Discord</small></span></a>
+      </div>
+    </div>
+
+    <section id="proyectos" class="section wrap work" aria-labelledby="work-heading">
+      <header class="section-heading reveal">
+        <div><p class="eyebrow"><span class="small-rule"></span><span data-es="LOS PROYECTOS DEL ESTUDIO">FROM THE STUDIO</span></p><h2 id="work-heading"><span data-es="Dentro del">Inside the</span> <em data-es="estudio.">studio.</em></h2></div>
+        <p data-es="En Infinity Fusion Center puedes operar un reactor con otras personas. Axis se ocupa de algo muy distinto: proteger comunidades de Discord.">Infinity Fusion Center puts you in charge of a reactor with other players. Axis helps keep Discord communities safe.</p>
+      </header>
+
+      <article id="ifc" class="feature ifc-feature reveal">
+        <div class="feature-copy">
+          <span class="feature-icon ifc-icon"><svg aria-hidden="true"><use href="#i-cube"/></svg></span>
+          <p class="eyebrow" data-es="STROMSTUDIOS · ROBLOX MULTIJUGADOR">STROMSTUDIOS · MULTIPLAYER ROBLOX</p>
+          <h3>Infinity <span>Fusion Center</span></h3>
+          <p data-es="Explora una instalación de investigación en Roblox, coordínate con otras personas desde la sala de control y opera el reactor. La galería muestra el juego por dentro.">Explore a research facility in Roblox, coordinate from the control room and run the reactor with other players. The gallery shows the game from the inside.</p>
+          <ul class="chips" aria-label="Infinity Fusion Center features" data-es-aria-label="Características de Infinity Fusion Center">
+            <li data-es="Multijugador">Multiplayer</li><li data-es="Juego de rol">Roleplay</li><li>Roblox</li>
+          </ul>
+          <div class="actions compact-actions">
+            <a class="button button-ghost" href="https://www.roblox.com/games/12310227355/Infinity-Fusion-Center-RP" data-es="Jugar en Roblox">Play on Roblox</a>
+            <button class="text-link" type="button" data-project="ifc" data-es="Conocer IFC">About IFC</button>
+          </div>
+        </div>
+        <figure class="studio-media" id="studio-media">
+          <img id="studio-image" src="assets/reactor.webp" alt="The Infinity Fusion Center reactor in operation" loading="lazy">
+          <span class="studio-image-shade" aria-hidden="true"></span>
+          <figcaption class="gallery-controls">
+            <span id="studio-caption" aria-live="polite">Reactor</span>
+            <span class="gallery-buttons" role="group" aria-label="Infinity Fusion Center gallery" data-es-aria-label="Galería de Infinity Fusion Center">
+              <button type="button" data-slide="0" aria-label="Show reactor" data-es-aria-label="Ver reactor" aria-pressed="true"></button>
+              <button type="button" data-slide="1" aria-label="Show control room" data-es-aria-label="Ver sala de control" aria-pressed="false"></button>
+              <button type="button" data-slide="2" aria-label="Show facility" data-es-aria-label="Ver complejo" aria-pressed="false"></button>
+              <button type="button" data-slide="3" aria-label="Show reactor chamber" data-es-aria-label="Ver cámara del reactor" aria-pressed="false"></button>
+            </span>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article id="axis" class="feature axis-feature reveal">
+        <div class="feature-copy">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <p class="eyebrow" data-es="STROMSTUDIOS · SEGURIDAD EN DISCORD">STROMSTUDIOS · DISCORD SECURITY</p>
+          <h3>Axis<span>.</span></h3>
+          <p data-es="Protección para comunidades de Discord. Reúne verificación, defensa contra raids y registro de acciones de moderación en un solo lugar.">Protection for Discord communities, with member verification, raid defense and an audit trail for moderation actions.</p>
+          <ul class="chips" aria-label="Axis features" data-es-aria-label="Funciones de Axis"><li data-es="Verificación">Verification</li><li data-es="Defensa anti-raid">Raid defense</li><li data-es="Reversión de cambios">State rollback</li><li data-es="Auditoría firmada">Signed audit logs</li></ul>
+          <div class="actions compact-actions">
+            <a class="button button-ghost" href="https://axis-bot.app/" data-es="Visitar Axis">Visit Axis</a>
+            <button class="text-link" type="button" data-project="axis" data-es="Conocer Axis">About Axis</button>
+          </div>
+        </div>
+        <figure class="axis-visual">
+          <div class="axis-orbit" aria-hidden="true"></div>
+          <div class="axis-window">
+            <div class="window-toolbar"><span aria-hidden="true"><i></i><i></i><i></i></span><span>axis-bot.app</span></div>
+            <img src="assets/axis.webp" alt="Screenshot of the public Axis website" data-es-alt="Captura de la página pública de Axis" width="1120" height="630" loading="lazy">
+          </div>
+        </figure>
+      </article>
+
+      <div class="studio-more">
+        <p data-es="También en StromStudios: el motor de seguridad ONYX y el mundo de Roblox War Field.">Also from StromStudios: the ONYX security engine and War Field on Roblox.</p>
+        <button class="text-link" type="button" data-project="strom" data-es="Historia del estudio">Studio history</button>
+      </div>
+    </section>
+
+    <section id="ingenieria" class="engineering" aria-labelledby="engineering-heading">
+      <div class="wrap section">
+        <header class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="small-rule"></span><span data-es="SEGURIDAD · SISTEMAS · SOFTWARE">SECURITY · SYSTEMS · SOFTWARE</span></p>
+            <h2 id="engineering-heading"><span data-es="Cómo">How I</span> <em data-es="trabajo.">work.</em></h2>
+          </div>
+          <p data-es="Evalúo redes, aplicaciones y APIs con un alcance explícito. Uso los hallazgos para mejorar las defensas y vuelvo a probar los cambios con evidencia que se pueda revisar.">I assess networks, applications and APIs within an explicit scope. I use findings to improve defenses, then retest changes and leave evidence others can review.</p>
+        </header>
+
+        <div class="practice-grid">
+          <article class="practice-card reveal">
+            <div class="practice-mark"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+            <h3 data-es="El alcance se define en código">Enforce scope in code</h3>
+            <p data-es="Trabajo en sistemas propios o con autorización explícita. En INMAP, la herramienta comprueba el alcance declarado antes de evaluar un objetivo. También enmascara credenciales en los informes.">I work on systems I own or have explicit authorization to assess. INMAP checks the declared scope before assessing a target and masks credentials in reports.</p>
+            <a class="text-link" href="https://github.com/iriss-dev/INMAP" data-es="Ver INMAP">View INMAP</a>
+          </article>
+          <article class="practice-card reveal">
+            <div class="practice-mark"><svg aria-hidden="true"><use href="#i-command"/></svg></div>
+            <h3 data-es="De un hallazgo a una defensa">Turn findings into defenses</h3>
+            <p data-es="Reviso autenticación, permisos y configuración. Paso de la evidencia y el impacto a una corrección concreta. En Axis, esto se traduce en contención de cambios dañinos, recuperación y registro de auditoría.">I review authentication, permissions and configuration. I use the evidence and impact to define a concrete fix. In Axis, that means containing destructive changes, restoring state and recording what happened.</p>
+            <a class="text-link" href="#axis" data-es="Ver Axis">View Axis</a>
+          </article>
+          <article class="practice-card reveal">
+            <div class="practice-mark"><svg aria-hidden="true"><use href="#i-cube"/></svg></div>
+            <h3 data-es="Mido y documento los límites">Measure and document limits</h3>
+            <p data-es="Publico pruebas y benchmarks junto a los resultados. La auditoría de KHORA separa las simulaciones, las compilaciones de firmware y las mediciones físicas que todavía hacen falta.">I publish tests and benchmarks alongside results. KHORA’s audit identifies what was simulated, what was compiled and what still needs physical measurements.</p>
+            <a class="text-link" href="https://github.com/iriss-dev/khora/blob/master/docs/ENGINEERING_AUDIT.md" data-es="Leer la auditoría">Read the audit</a>
+          </article>
+        </div>
+
+        <div class="stack" id="lenguajes">
+          <div class="engineering-subheading reveal">
+            <h3 data-es="Lenguajes y herramientas">Languages and tools</h3>
+            <p data-es="Qué uso para cada tipo de problema y dónde se puede ver.">What I reach for across systems, security, services and games.</p>
+          </div>
+          <div class="stack-grid">
+            <article class="stack-card reveal">
+              <h4 data-es="Sistemas y firmware">Systems and firmware</h4>
+              <p class="stack-languages"><span>Rust</span><span>C</span><span>C++</span><span>x86-64 ASM</span></p>
+              <p data-es="Uso Rust y C/C++ cuando el tiempo de ejecución importa, por ejemplo en control embebido y protocolos. KHORA reúne un núcleo en Rust, firmware para RP2040 y simulaciones para estudiar el comportamiento por separado.">I use Rust and C/C++ when timing matters, such as embedded control and protocols. KHORA brings together a Rust core, RP2040 firmware and simulations for studying behavior separately.</p>
+              <p class="stack-environment">RP2040 · ARM Cortex-M · STM32 · ESP32 · FreeRTOS · CAN / SPI / I²C · LLVM / Clang</p>
+            </article>
+            <article class="stack-card reveal">
+              <h4 data-es="Seguridad y automatización">Security and automation</h4>
+              <p class="stack-languages"><span>Python</span><span>Bash</span><span>SQL</span></p>
+              <p data-es="Uso Python para desarrollar herramientas de evaluación, detección y tratamiento de evidencias. Uso Bash en automatización y SQL para trabajar con datos. INMAP y BlackICE muestran dos aplicaciones: informes locales y defensa de tráfico entrante.">I use Python for assessment, detection and evidence tooling, Bash for automation, and SQL for working with data. INMAP and BlackICE show two applications: local reporting and ingress defense.</p>
+              <p class="stack-environment">Linux · nftables · eBPF · Nmap · Wireshark · Burp Suite · Ghidra · Suricata</p>
+            </article>
+            <article class="stack-card reveal">
+              <h4 data-es="Servicios e interfaces web">Services and web interfaces</h4>
+              <p class="stack-languages"><span>TypeScript</span><span>JavaScript</span></p>
+              <p data-es="Escribo utilidades para Node.js con pocas dependencias y pruebo cómo responden ante fallos. draincord conserva envíos pendientes en SQLite. ip-sentinel resuelve sus consultas en memoria y envshield revisa cambios de Git en local y en CI.">I write lightweight Node.js tools and test how they handle failure. draincord keeps pending deliveries in SQLite. ip-sentinel answers lookups in memory and envshield checks Git changes locally and in CI.</p>
+              <p class="stack-environment">Node.js · SQLite WAL · GitHub Actions · Docker · HTML / CSS · MCP</p>
+            </article>
+            <article class="stack-card reveal">
+              <h4 data-es="Juegos y comunidades">Games and communities</h4>
+              <p class="stack-languages"><span>Luau</span><span>JavaScript</span></p>
+              <p data-es="Con Luau desarrollo experiencias en Roblox. Con JavaScript construyo bots para Discord. Koharu combina interfaz bilingüe, tarjetas de AniList, roles personalizados y una economía por servidor con pruebas de sus comandos.">I use Luau for Roblox experiences and JavaScript for Discord bots. Koharu combines a bilingual interface, AniList cards, custom roles and a per-server economy, with tests for its commands.</p>
+              <p class="stack-environment">Roblox Studio · Discord Components V2 · AniList</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="engineering-notes">
+          <div class="engineering-subheading reveal">
+            <h3 data-es="Decisiones de ingeniería">Engineering decisions</h3>
+            <p data-es="Por qué elegí ciertas soluciones y dónde documenté sus límites.">Why I made specific choices and where I documented their limits.</p>
+          </div>
+          <div class="notes-list reveal">
+            <details open>
+              <summary><span data-es="BlackICE · Auditoría local">BlackICE · Local audit trail</span></summary>
+              <div class="note-content"><p data-es="BlackICE registra decisiones en una cadena de hashes para que las alteraciones sean detectables. El panel y la API locales ayudan a revisar las señales y entender por qué se aplicó una medida.">BlackICE records decisions in a hash chain so tampering is detectable. Its local dashboard and API help explain which signals contributed to a decision.</p><a class="text-link" href="https://github.com/iriss-dev/blackice" data-es="Ver repositorio">View repository</a></div>
+            </details>
+            <details>
+              <summary><span data-es="Koharu · Respuestas y pagos que se pueden probar">Koharu · Testable replies and payments</span></summary>
+              <div class="note-content"><p data-es="Las pruebas ejecutan comandos con objetos de Discord simulados y respuestas de API grabadas. Comprueban traducciones y límites de componentes. Los pagos de roles son atómicos y se reembolsan si Discord rechaza el cambio.">The tests exercise commands against simulated Discord objects and recorded API responses. They verify translations and component limits. Role purchases are atomic, with refunds if Discord rejects the change.</p><a class="text-link" href="https://github.com/iriss-dev/koharu#development" data-es="Ver las pruebas">See the tests</a></div>
+            </details>
+            <details>
+              <summary><span data-es="draincord · Recuperación después de un reinicio">draincord · Recovery after a restart</span></summary>
+              <div class="note-content"><p data-es="Cuando un webhook limita el tráfico, draincord agrupa registros y espera antes de reintentar. Su cola opcional en SQLite conserva los envíos pendientes si el proceso se reinicia.">When a webhook throttles traffic, draincord batches records and backs off before retrying. Its optional SQLite queue preserves pending deliveries across process restarts.</p><a class="text-link" href="https://github.com/iriss-dev/draincord#persistent-spooling-sqlite" data-es="Leer sobre la cola persistente">Read about persistent spooling</a></div>
+            </details>
+            <details>
+              <summary><span data-es="KHORA · Separar simulación y control físico">KHORA · Separating simulation and physical control</span></summary>
+              <div class="note-content"><p data-es="El agente MCP puede ayudar a planificar y preparar trayectorias; el control en tiempo real queda en otra capa. La auditoría documenta las comprobaciones que todavía requiere un dispositivo físico.">The MCP agent can help plan and stage trajectories. Real-time control stays in a separate layer. The audit documents the checks physical hardware still needs.</p><a class="text-link" href="https://github.com/iriss-dev/khora/blob/master/docs/ENGINEERING_AUDIT.md" data-es="Leer la auditoría">Read the audit</a></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="koharu" id="koharu" aria-labelledby="koharu-heading">
+      <div class="koharu-background" aria-hidden="true"></div>
+      <div class="petals" aria-hidden="true"></div>
+      <div class="wrap koharu-inner">
+        <div class="koharu-copy reveal">
+          <p class="eyebrow"><span aria-hidden="true">❀</span> <span data-es="DISCORD · CÓDIGO ABIERTO">DISCORD · OPEN SOURCE</span></p>
+          <h2 id="koharu-heading">Koharu<span class="koharu-sparkle" aria-hidden="true">✧</span></h2>
+          <p class="koharu-japanese" lang="ja">心春</p>
+          <p data-es="Un bot para hacer de tu servidor un rincón acogedor. Busca tu próximo anime, juega con tus amistades, arma un outfit o personaliza un rol con tus colores favoritos.">A bot that makes your server feel a little cozier. Find your next anime, play with friends, put together an outfit or make a role in your favorite colors.</p>
+          <div class="actions compact-actions">
+            <a class="button koharu-button" href="https://github.com/iriss-dev/koharu"><svg aria-hidden="true"><use href="#i-github"/></svg> <span data-es="Ver en GitHub">View on GitHub</span></a>
+            <button type="button" class="text-link" data-project="koharu" data-es="Conocer Koharu">About Koharu</button>
+          </div>
+        </div>
+        <div class="koharu-showcase reveal">
+          <div class="koharu-banner"><img src="assets/koharu-banner.webp" alt="Koharu banner illustration" data-es-alt="Ilustración del banner de Koharu" loading="lazy"></div>
+          <div class="showcase-body">
+            <p class="showcase-title"><span data-es="Elige un comando">Choose a command</span><span aria-hidden="true">✿</span></p>
+            <div class="demo-picker" role="group" aria-label="Command previews" data-es-aria-label="Vistas previas de comandos">
+              <button type="button" data-demo="anime" aria-pressed="true">Anime</button>
+              <button type="button" data-demo="perfil" aria-pressed="false" data-es="Perfil">Profile</button>
+              <button type="button" data-demo="moda" aria-pressed="false" data-es="Moda">Fashion</button>
+              <button type="button" data-demo="juego" aria-pressed="false">Blackjack</button>
+            </div>
+            <div class="demo-response">
+              <div class="demo-msg"><span class="demo-icon" aria-hidden="true">❀</span><div><code id="demo-command" lang="es">/anime buscar</code><p id="demo-description" aria-live="polite">Anime cards with plot summaries, ratings, characters and AniList recommendations.</p></div></div>
+              <img id="demo-image" src="assets/koharu-anime.webp" alt="Preview of Koharu’s response to an anime command" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="repertorio" class="section wrap archive" aria-labelledby="archive-heading">
+      <header class="section-heading reveal">
+        <div><p class="eyebrow"><span class="small-rule"></span>GITHUB · @IRISS-DEV</p><h2 id="archive-heading"><span data-es="Código">Open</span> <em data-es="abierto.">source.</em></h2></div>
+        <p data-es="Herramientas defensivas, infraestructura para Discord y experimentos de robótica. Explora mis repositorios públicos y el trabajo detrás de cada uno.">Defensive security tools, Discord infrastructure and robotics experiments. Explore my public repositories and the work behind them.</p>
+      </header>
+      <article class="lab-spotlight reveal" aria-labelledby="lab-heading">
+        <div class="lab-copy">
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#i-cube"/></svg> <span data-es="LABORATORIO DE ROBÓTICA">ROBOTICS LAB</span></p>
+          <h3 id="lab-heading">KHORA</h3>
+          <p data-es="Prueba la trayectoria de un brazo de seis articulaciones en 3D o mueve un foco de ultrasonido en el laboratorio acústico.">Plan a path for a six-joint robot arm in 3D, or move an ultrasonic focal point in the acoustic lab.</p>
+          <div class="actions compact-actions">
+            <a class="button button-ghost" href="https://iriss-dev.github.io/khora/platform/robot.html" data-es="Simulador de robótica">Robotics simulator</a>
+            <a class="text-link" href="https://iriss-dev.github.io/khora/platform/lab.html" data-es="Laboratorio acústico">Acoustic lab</a>
+          </div>
+        </div>
+        <figure class="lab-visual">
+          <img src="assets/khora-robot.webp" alt="A robot arm and its trajectory in the KHORA simulator" data-es-alt="El brazo articulado y su trayectoria en el simulador de KHORA" loading="lazy">
+        </figure>
+      </article>
+      <div class="archive-tools">
+        <div class="archive-filters" role="group" aria-label="Filter by category" data-es-aria-label="Filtrar por categoría">
+          <button type="button" data-filter="todos" aria-pressed="true" data-es="Todos">All</button>
+          <button type="button" data-filter="seguridad" aria-pressed="false" data-es="Seguridad">Security</button>
+          <button type="button" data-filter="infraestructura" aria-pressed="false" data-es="Infraestructura">Infrastructure</button>
+          <button type="button" data-filter="discord" aria-pressed="false">Discord</button>
+          <button type="button" data-filter="robotica" aria-pressed="false" data-es="Robótica">Robotics</button>
+        </div>
+        <label class="archive-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" autocomplete="off" aria-label="Search repositories" data-es-aria-label="Buscar repositorios" placeholder="Search repositories" data-es-placeholder="Buscar repositorios"></label>
+      </div>
+      <p class="archive-count" id="archive-count" aria-live="polite">8 repositories</p>
+      <div class="repo-grid">
+        <article class="repo-card repo-featured" data-category="robotica" data-keywords="rp2040 pico firmware rust c c++ haptica ultrasonido mcp html">
+          <span class="repo-type"><svg aria-hidden="true"><use href="#i-cube"/></svg><span data-es="ROBÓTICA">ROBOTICS</span></span>
+          <h3><button type="button" data-project="khora">KHORA</button></h3><p data-es="Simulaciones 3D, robótica y háptica ultrasónica. Del navegador al firmware experimental con RP2040.">3D simulations, robotics and ultrasonic haptics. From the browser to experimental RP2040 firmware.</p>
+          <footer><span class="language language-c">C/C++ · Rust · Web</span><a href="https://github.com/iriss-dev/khora">GitHub</a></footer>
+        </article>
+        <article class="repo-card" data-category="seguridad" data-keywords="linux nftables python api firewall ingress redes amenazas">
+          <span class="repo-type"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-es="SEGURIDAD">SECURITY</span></span>
+          <h3><button type="button" data-project="blackice">BlackICE</button></h3><p data-es="Defensa de tráfico entrante en Linux con clasificación de amenazas y un panel de control.">Linux ingress defense with threat classification and a monitoring dashboard.</p>
+          <footer><span class="language language-py">Python</span><a href="https://github.com/iriss-dev/blackice">GitHub</a></footer>
+        </article>
+        <article class="repo-card" data-category="seguridad" data-keywords="typescript node ci git secretos pre-commit .env">
+          <span class="repo-type"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-es="SEGURIDAD">SECURITY</span></span>
+          <h3><button type="button" data-project="envshield">envshield</button></h3><p data-es="Detecta secretos en los cambios preparados de Git antes de que lleguen al repositorio.">Checks staged Git changes for secrets before they reach the repository.</p>
+          <footer><span class="language language-ts">TypeScript</span><a href="https://github.com/iriss-dev/envshield">GitHub</a></footer>
+        </article>
+        <article class="repo-card" data-category="seguridad" data-keywords="python nmap html json auditoria informes comparacion evidencias">
+          <span class="repo-type"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-es="SEGURIDAD">SECURITY</span></span>
+          <h3><button type="button" data-project="inmap">INMAP</button></h3><p data-es="Informes de evaluaciones de red, preservación de evidencias y comparación de resultados de Nmap.">Network assessment reports, evidence preservation and comparisons of Nmap results.</p>
+          <footer><span class="language language-py">Python · Rust</span><a href="https://github.com/iriss-dev/INMAP">GitHub</a></footer>
+        </article>
+        <article class="repo-card" data-category="infraestructura seguridad" data-keywords="typescript node ip cidr tor datacenter offline redes">
+          <span class="repo-type"><svg aria-hidden="true"><use href="#i-command"/></svg><span data-es="INFRAESTRUCTURA">INFRASTRUCTURE</span></span>
+          <h3><button type="button" data-project="ip">ip-sentinel</button></h3><p data-es="Clasificación local de direcciones IP en Node.js mediante rangos CIDR y búsqueda en memoria.">Local IP address classification for Node.js with CIDR ranges and in-memory lookups.</p>
+          <footer><span class="language language-ts">TypeScript</span><a href="https://github.com/iriss-dev/ip-sentinel">GitHub</a></footer>
+        </article>
+        <article class="repo-card" data-category="infraestructura discord" data-keywords="typescript node sqlite webhooks logs buffer observabilidad">
+          <span class="repo-type"><svg aria-hidden="true"><use href="#i-command"/></svg><span data-es="INFRAESTRUCTURA">INFRASTRUCTURE</span></span>
+          <h3><button type="button" data-project="draincord">draincord</button></h3><p data-es="Envío de logs a webhooks de Discord con agrupación, reintentos y cola persistente opcional.">A log drain for Discord webhooks with batching, retries and an optional persistent queue.</p>
+          <footer><span class="language language-ts">TypeScript</span><a href="https://github.com/iriss-dev/draincord">GitHub</a></footer>
+        </article>
+        <article class="repo-card" data-category="discord" data-keywords="javascript discord.js anime roles economia comunidad sakura">
+          <span class="repo-type"><svg aria-hidden="true"><use href="#i-heart"/></svg>DISCORD</span>
+          <h3><button type="button" data-project="koharu">Koharu</button></h3><p data-es="Roles de colores, anime, moda, perfiles y una economía para comunidades de Discord.">Colorful roles, anime, fashion, profiles and an economy for Discord communities.</p>
+          <footer><span class="language language-js">JavaScript</span><a href="https://github.com/iriss-dev/koharu">GitHub</a></footer>
+        </article>
+        <article class="repo-card" data-category="perfil" data-keywords="iris perfil readme bio markdown">
+          <span class="repo-type"><svg aria-hidden="true"><use href="#i-github"/></svg><span data-es="PERFIL">PROFILE</span></span>
+          <h3><button type="button" data-project="perfil">iriss-dev</button></h3><p data-es="El README de mi perfil, con mis áreas de trabajo, proyectos y formas de contacto.">My profile README, with my areas of work, projects and contact links.</p>
+          <footer><span class="language language-md">Markdown</span><a href="https://github.com/iriss-dev/iriss-dev">GitHub</a></footer>
+        </article>
+      </div>
+      <p class="empty-state" hidden data-es="Sin resultados. Prueba con otro nombre, tecnología o categoría.">No matches. Try another name, technology or category.</p>
+    </section>
+
+    <section id="contacto" class="section contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-inner reveal">
+        <div class="contact-ornament" aria-hidden="true"><span></span><svg><use href="#i-mark"/></svg><span></span></div>
+        <h2 id="contact-heading"><span data-es="¿Creamos">Want to make</span> <em data-es="algo juntas?">something together?</em></h2>
+        <p data-es="Si tienes un proyecto de seguridad, un experimento o una idea para tu comunidad, cuéntame qué tienes en mente.">If you have a security project, an experiment or an idea for your community, tell me what you have in mind.</p>
+        <div class="actions">
+          <a class="button button-primary" href="mailto:iriss.smith08@proton.me"><svg aria-hidden="true"><use href="#i-mail"/></svg> <span data-es="Escríbeme">Email me</span></a>
+          <button class="button button-ghost" type="button" id="copy-email" data-email="iriss.smith08@proton.me"><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-es="Copiar correo">Copy email</span></button>
+        </div>
+        <p class="contact-status" aria-live="polite"></p>
+        <div class="contact-socials"><a href="https://github.com/iriss-dev">GitHub</a><a href="https://x.com/irissmth1">X / @irissmth1</a><a href="https://github.com/iriss-dev/iriss-dev#responsible-disclosure" data-es="Divulgación responsable">Responsible disclosure</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#inicio" aria-label="Iris, back to top" data-es-aria-label="Iris, volver al inicio"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>IRIS<span class="wordmark-period">.</span></span></a>
+      <div class="photo-credits"><span data-es="Fotografías de">Photography by</span> <a href="https://unsplash.com/photos/35__qagW580">Maksym Sirman</a> <span data-es="y">and</span> <a href="https://unsplash.com/photos/NGQ3DLdrl0g">zero take</a></div>
+      <a class="footer-top" href="#inicio" data-es="Volver arriba">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body">
+      <button class="icon-button dialog-close" type="button" aria-label="Close project" data-es-aria-label="Cerrar proyecto" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="eyebrow" id="dialog-label"></p>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-intro"></p>
+      <ul class="dialog-details" id="dialog-details"></ul>
+      <div class="actions compact-actions" id="dialog-links"></div>
+    </div>
+  </dialog>
+</body>
+</html>
