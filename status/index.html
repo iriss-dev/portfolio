@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#100c15">
+  <meta name="description" content="Live service status for Axis, Nubi and the StromStudios Discord community.">
+  <title data-es="Iris · Estado de los servicios">Iris · Service status</title>
+  <link rel="icon" href="../assets/iris-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./"><img src="../assets/iris-mark.svg" alt="" width="25" height="25"><span>Iris <i>/</i> <span data-es="Estado">Status</span></span></a>
+      <div class="topbar-tools">
+        <div class="languages" role="group" aria-label="Language" data-es-label="Idioma">
+          <button type="button" data-language="en" lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="es" lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button class="motion" type="button" id="motion" aria-pressed="false"><span aria-hidden="true">Ⅱ</span><span id="motion-label">Pause motion</span></button>
+        <a class="portfolio-link" href="../" data-portfolio><span data-es="Portafolio">Portfolio</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="summary-status" id="summary" data-state="checking" role="status"><span class="dot" aria-hidden="true"></span><span id="summary-text">Checking services</span></div>
+        <h1 id="title"><span data-es="Estado de">Service</span><br><em data-es="los servicios.">status.</em></h1>
+        <p data-es="Actividad de Axis, Nubi y la comunidad de StromStudios en Discord.">Live signals from Axis, Nubi and the StromStudios community on Discord.</p>
+        <div class="check-controls">
+          <p><span data-es="Última consulta">Last check</span> <time id="last-check">—</time></p>
+          <button class="refresh" type="button" id="refresh"><span aria-hidden="true">↻</span> <span data-es="Actualizar">Refresh</span></button>
+        </div>
+      </div>
+      <div class="instrument" aria-hidden="true">
+        <div class="instrument-grid"></div>
+        <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+        <div class="orbit orbit-center"><div class="sweep"></div></div>
+        <div class="eclipse"></div>
+        <div class="orbit-point point-axis" data-orbit="axis"></div>
+        <div class="orbit-point point-nubi" data-orbit="nubi"></div>
+        <div class="orbit-point point-strom" data-orbit="strom"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="services-title" class="services">
+      <div class="section-head"><h2 id="services-title" data-es="Servicios">Services</h2><span class="schedule" data-es="Actualización cada 30 s">Refreshes every 30s</span></div>
+      <div class="service-grid">
+        <article class="service axis" data-service="axis" data-state="checking">
+          <div class="service-top"><img src="axis.webp" alt="" width="48" height="48"><p class="state"><span class="dot" aria-hidden="true"></span><span data-service-state>Checking</span></p></div>
+          <h3>Axis<span>.</span></h3>
+          <p data-es="Bot de seguridad, verificación y panel web.">Discord security bot, verification and web dashboard.</p>
+          <a href="#axis" class="detail-link"><span data-es="Estado de Axis">Axis status</span> <span aria-hidden="true">↘</span></a>
+        </article>
+        <article class="service nubi" data-service="nubi" data-state="checking">
+          <div class="service-top"><img src="nubi.webp" alt="" width="48" height="48"><p class="state"><span class="dot" aria-hidden="true"></span><span data-service-state>Checking</span></p></div>
+          <h3>Nubi<span>.</span></h3>
+          <p data-es="Bot de Discord con avisos de creadoras, lookbook y Radio Umbral.">Discord bot with creator alerts, a lookbook and Radio Umbral.</p>
+          <a href="#nubi" class="detail-link"><span data-es="Estado de Nubi">Nubi status</span> <span aria-hidden="true">↘</span></a>
+        </article>
+        <article class="service strom" data-service="strom" data-state="checking">
+          <div class="service-top"><img src="../assets/strom-mark.webp" alt="" width="48" height="48"><p class="state"><span class="dot" aria-hidden="true"></span><span data-service-state>Checking</span></p></div>
+          <h3>StromStudios<span>.</span></h3>
+          <p data-es="Estado del servidor de la comunidad y actividad de sus miembros.">Community server availability and member activity.</p>
+          <a href="#stromstudios" class="detail-link"><span data-es="Estado del servidor">Server status</span> <span aria-hidden="true">↘</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel studio-panel" id="stromstudios" aria-labelledby="strom-title">
+      <div class="panel-copy">
+        <h2 id="strom-title">StromStudios<span>.</span></h2>
+        <p data-es="Discord entrega una estimación de miembros y de cuántos están conectados.">Discord reports estimated member and online counts for the community.</p>
+        <a class="button discord-link" href="https://discord.gg/QqYvfJcTqd"><span data-es="Unirme al servidor">Join the Discord server</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="panel-data">
+        <dl class="metrics">
+          <div><dt data-es="Miembros">Members</dt><dd id="members">—</dd></div>
+          <div><dt data-es="En línea">Online</dt><dd id="online">—</dd></div>
+        </dl>
+        <dl class="source-grid">
+          <div><dt data-es="Invitación del servidor">Server invite</dt><dd id="invite-state">Checking</dd></div>
+          <div><dt data-es="Plataforma Discord">Discord platform</dt><dd id="discord-state">Checking</dd></div>
+        </dl>
+        <p class="data-note" id="member-note" hidden></p>
+      </div>
+    </section>
+
+    <div class="details-grid">
+      <section class="panel detail-panel" id="axis" aria-labelledby="axis-title">
+        <div class="panel-heading"><h2 id="axis-title" data-es="Estado de Axis">Axis status</h2><a class="detail-link" href="https://axis-bot.app/status"><span data-es="Página de Axis">Axis status page</span> <span aria-hidden="true">↗</span></a></div>
+        <p data-es="Estado actual y disponibilidad de los últimos 7 días, según Axis.">Current state and 7-day availability, reported by Axis.</p>
+        <ul class="component-list" id="axis-components"></ul>
+        <div id="axis-incidents" class="incidents" hidden></div>
+        <p class="data-note" id="axis-note"></p>
+      </section>
+      <section class="panel detail-panel" id="nubi" aria-labelledby="nubi-title">
+        <div class="panel-heading"><h2 id="nubi-title" data-es="Estado de Nubi">Nubi status</h2></div>
+        <p data-es="Nubi confirma su conexión con Discord desde el equipo donde corre el bot.">Nubi reports its Discord connection from the computer running the bot.</p>
+        <dl class="source-grid nubi-data">
+          <div><dt data-es="Última señal del bot">Last bot signal</dt><dd id="nubi-signal">—</dd></div>
+          <div><dt data-es="Latencia con Discord">Discord latency</dt><dd id="nubi-latency">—</dd></div>
+        </dl>
+        <p class="data-note" id="nubi-note"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="footer shell"><a href="../" class="detail-link" data-portfolio><span aria-hidden="true">←</span> <span data-es="Volver al portafolio">Back to the portfolio</span></a><a href="https://status.discord.com/"><span data-es="Estado oficial de Discord">Official Discord status</span> <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

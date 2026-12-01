@@ -260,7 +260,7 @@ motionButton.addEventListener("click", () => {
 });
 reducedMotion.addEventListener("change", updateMotion);
 
-const sectionLinks = [...menu.querySelectorAll("a")];
+const sectionLinks = [...menu.querySelectorAll('a[href^="#"]')];
 const trackedSections = sectionLinks.map((link) => document.querySelector(link.hash));
 let scrollFrame = 0;
 function updateScroll() {
@@ -424,6 +424,7 @@ setInterval(refreshDiscord, discordRefreshInterval);
 document.addEventListener("visibilitychange", refreshDiscord);
 
 const localeButtons = [...document.querySelectorAll("[data-language]")];
+const statusLinks = [...document.querySelectorAll("[data-status-link]")];
 const translatableText = [...document.querySelectorAll("[data-es]")].map((element) => [element, element.textContent]);
 const translatableAttributes = ["aria-label", "alt", "placeholder", "content"].flatMap((attribute) =>
   [...document.querySelectorAll("[data-es-" + attribute + "]")].map((element) => [element, attribute, element.getAttribute(attribute)])
@@ -437,6 +438,12 @@ function setLanguage(nextLanguage) {
     element.setAttribute(attribute, translate(english, element.getAttribute("data-es-" + attribute)));
   }
   for (const button of localeButtons) button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  for (const link of statusLinks) {
+    const destination = new URL(link.href);
+    if (language === "es") destination.searchParams.set("lang", "es");
+    else destination.searchParams.delete("lang");
+    link.href = destination;
+  }
   setMenu(menuOpen);
   renderGallery();
   renderDemo();

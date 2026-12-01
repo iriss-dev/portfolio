@@ -6,12 +6,12 @@
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  padding: .4rem .65rem;
-  border: 1px solid #a7677e80;
+  padding: .46rem .68rem;
+  border: 1px solid #cb849d99;
   border-radius: 3px;
-  background: #21151ef2;
-  color: #e5c3d0;
-  font: 400 .72rem/1.25 var(--mono);
+  background: #2c1825;
+  color: #f3dce6;
+  font: 650 .84rem/1.25 var(--body);
   white-space: nowrap;
 }
 
@@ -23,9 +23,19 @@
 }
 
 .portfolio-visits strong {
-  color: #fff1f4;
-  font-weight: 600;
+  color: #fff8fa;
+  font: 800 1.08rem/1.15 var(--body);
   font-variant-numeric: tabular-nums;
+}
+
+.portfolio-status-link svg {
+  margin-right: .35em;
+  vertical-align: -.23em;
+}
+
+.discord-card .portfolio-status-link {
+  display: inline-flex;
+  margin-top: .6rem;
 }
 
 @media (max-width: 420px) {
