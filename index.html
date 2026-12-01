@@ -12,10 +12,11 @@
   <link rel="icon" href="assets/iris-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/eclipse.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1f445bc40e60">
+  <link rel="stylesheet" href="style.css?v=motion-20261201">
   <link rel="stylesheet" href="visits.css">
   <title data-es="Iris · Portafolio">Iris · Portfolio</title>
-  <script type="module" src="main.js"></script>
+  <script type="module" src="main.js?v=motion-20261201"></script>
+  <script type="module" src="studio.js"></script>
   <script type="module" src="visits.js"></script>
 </head>
 <body id="inicio">
@@ -92,7 +93,7 @@
 
     <section class="hero studio-hero" id="stromstudios" aria-labelledby="studio-title">
       <div class="hero-scene" aria-hidden="true">
-        <video class="studio-film" muted loop playsinline preload="none" data-src="assets/strom-reactor.mp4" aria-hidden="true"></video>
+        <video class="studio-film" muted loop playsinline preload="none" poster="assets/strom-poster.webp" data-src="assets/strom-reactor.mp4?v=20261201" aria-hidden="true"></video>
       </div>
       <div class="hero-grade" aria-hidden="true"></div>
       <div class="studio-sweep" aria-hidden="true"></div>
@@ -118,12 +119,16 @@
             <div><dt data-es="Miembros">Members</dt><dd id="discord-members">—</dd></div>
             <div><dt><span class="online-dot" aria-hidden="true"></span><span data-es="En línea">Online</span></dt><dd id="discord-online">—</dd></div>
           </dl>
-          <p class="discord-status" id="discord-status" role="status">Checking Discord…</p>
+          <p class="discord-status" id="discord-status" role="status" data-es="Consulta las cifras en el estado del servidor.">See the server status for member counts.</p>
           <a class="button discord-button" href="https://discord.gg/QqYvfJcTqd"><svg aria-hidden="true"><use href="#i-discord"/></svg><span data-es="Unirme al servidor">Join the Discord server</span></a>
           <a class="text-link portfolio-status-link" href="status/#stromstudios" data-status-link data-es="Estado de StromStudios">StromStudios status</a>
         </aside>
       </div>
       <a class="hero-scroll" href="#proyectos"><span class="scroll-line" aria-hidden="true"></span><span data-es="Explora el estudio">Explore the studio</span></a>
+      <div class="studio-controls">
+        <p class="studio-feedback" id="studio-feedback" role="status" hidden></p>
+        <button class="studio-play" type="button" id="studio-play" hidden><span class="play-glyph" aria-hidden="true"></span><span id="studio-play-label">Play</span></button>
+      </div>
     </section>
 
     <div class="index-strip">

@@ -207,8 +207,6 @@ matchMedia("(max-width: 820px)").addEventListener("change", () => setMenu(false)
 const root = document.documentElement;
 const hero = document.querySelector(".studio-hero");
 const scene = hero.querySelector(".hero-scene");
-const film = scene.querySelector(".studio-film");
-film.addEventListener("playing", () => film.classList.add("is-playing"));
 const canvas = hero.querySelector(".embers");
 const ctx = canvas.getContext("2d");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -230,7 +228,7 @@ const motionOff = () => reducedMotion.matches || motionOverride === "paused";
 function animateImage(image) {
   if (motionOff() || !image.animate) return;
   image.getAnimations().forEach((animation) => animation.cancel());
-  image.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 230, easing: "ease-out" });
+  image.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 460, easing: "cubic-bezier(.2,.65,.3,1)" });
 }
 
 function updateMotion() {
@@ -247,7 +245,7 @@ function updateMotion() {
     scene.style.removeProperty("--parallax-y");
     document.getAnimations().filter((animation) => animation instanceof Animation && !(animation instanceof CSSAnimation) && !(animation instanceof CSSTransition)).forEach((animation) => animation.cancel());
   }
-  syncAmbient();
+  syncEmbers();
 }
 motionButton.addEventListener("click", () => {
   motionOverride = motionOff() ? "enabled" : "paused";
@@ -289,13 +287,19 @@ if ("IntersectionObserver" in window) {
       entry.target.classList.add("in-view");
       revealObserver.unobserve(entry.target);
     }
-  }, { threshold: .13 });
+  }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
-  const heroObserver = new IntersectionObserver(([entry]) => {
-    heroVisible = entry.intersectionRatio >= .2;
-    syncAmbient();
-  }, { threshold: .2 });
-  heroObserver.observe(hero);
+  const ambientObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.classList.toggle("motion-in-view", entry.isIntersecting);
+      if (entry.isIntersecting) entry.target.classList.add("motion-entered");
+      if (entry.target === hero) {
+        heroVisible = entry.isIntersecting;
+        syncEmbers();
+      }
+    }
+  });
+  document.querySelectorAll(".iris-intro,.studio-hero,.axis-feature,.koharu").forEach((element) => ambientObserver.observe(element));
 }
 
 hero.addEventListener("pointermove", (event) => {
@@ -355,18 +359,9 @@ function syncEmbers() {
     lastFrame = 0;
   }
 }
-function syncAmbient() {
-  syncEmbers();
-  if (!heroVisible || document.hidden || motionOff()) {
-    film.pause();
-    return;
-  }
-  if (!film.getAttribute("src")) film.src = film.dataset.src;
-  if (film.paused) film.play().catch(() => {});
-}
 if ("ResizeObserver" in window) new ResizeObserver(sizeEmbers).observe(hero);
 else addEventListener("resize", sizeEmbers, { passive: true });
-document.addEventListener("visibilitychange", syncAmbient);
+document.addEventListener("visibilitychange", syncEmbers);
 
 const petalContainer = document.querySelector(".petals");
 for (let index = 0; index < 14; index += 1) {
@@ -379,50 +374,6 @@ for (let index = 0; index < 14; index += 1) {
   petal.style.setProperty("--drift", (-125 + Math.random() * 240) + "px");
   petalContainer.append(petal);
 }
-const discordStatus = document.querySelector("#discord-status");
-const discordMembers = document.querySelector("#discord-members");
-const discordOnline = document.querySelector("#discord-online");
-const discordRefreshInterval = 60_000;
-let discordCounts = null;
-let discordError = false;
-let nextDiscordRefresh = 0;
-
-function renderDiscord() {
-  const number = new Intl.NumberFormat(translate("en-US", "es-CL"));
-  discordMembers.textContent = discordCounts ? number.format(discordCounts.members) : "—";
-  discordOnline.textContent = discordCounts ? number.format(discordCounts.online) : "—";
-  let status = translate("Checking Discord…", "Consultando Discord…");
-  if (discordCounts) status = discordError
-    ? translate("Last estimate from Discord", "Última estimación de Discord")
-    : translate("Discord estimates · auto-refresh", "Estimaciones de Discord · actualización automática");
-  else if (discordError) status = translate("Counts temporarily unavailable", "Recuento temporalmente no disponible");
-  if (discordStatus.textContent !== status) discordStatus.textContent = status;
-}
-
-async function refreshDiscord() {
-  if (document.hidden || Date.now() < nextDiscordRefresh) return;
-  nextDiscordRefresh = Date.now() + discordRefreshInterval;
-  try {
-    const response = await fetch("https://discord.com/api/v10/invites/QqYvfJcTqd?with_counts=true", {
-      credentials: "omit",
-      signal: AbortSignal.timeout(8_000)
-    });
-    if (!response.ok) throw new Error("Discord returned " + response.status);
-    const invite = await response.json();
-    const members = invite.approximate_member_count;
-    const online = invite.approximate_presence_count;
-    const validCount = (count) => Number.isSafeInteger(count) && count >= 0;
-    if (invite.guild?.id !== "1033429269554151444" || !validCount(members) || !validCount(online)) throw new Error("Missing StromStudios counts");
-    discordCounts = { members, online };
-    discordError = false;
-  } catch {
-    discordError = true;
-  }
-  renderDiscord();
-}
-setInterval(refreshDiscord, discordRefreshInterval);
-document.addEventListener("visibilitychange", refreshDiscord);
-
 const localeButtons = [...document.querySelectorAll("[data-language]")];
 const statusLinks = [...document.querySelectorAll("[data-status-link]")];
 const translatableText = [...document.querySelectorAll("[data-es]")].map((element) => [element, element.textContent]);
@@ -448,7 +399,6 @@ function setLanguage(nextLanguage) {
   renderGallery();
   renderDemo();
   filterArchive();
-  renderDiscord();
   updateMotion();
   if (dialog.open) renderProject(projectTrigger.dataset.project);
   if (emailCopied) contactStatus.textContent = translate("Email copied.", "Correo copiado.");
@@ -468,4 +418,3 @@ for (const button of localeButtons) {
 }
 addEventListener("popstate", useUrlLanguage);
 useUrlLanguage();
-refreshDiscord();
