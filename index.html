@@ -13,8 +13,10 @@
   <link rel="preload" href="assets/eclipse.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="visits.css">
   <title data-es="Iris · Portafolio">Iris · Portfolio</title>
   <script type="module" src="main.js"></script>
+  <script type="module" src="visits.js"></script>
 </head>
 <body id="inicio">
   <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,6 +69,10 @@
           <div class="intro-byline">
             <img src="assets/avatar.webp" alt="Iris’s GitHub avatar" data-es-alt="Avatar de Iris en GitHub" width="56" height="56">
             <p class="eyebrow"><span class="small-rule"></span><span>@IRISS-DEV</span></p>
+            <p class="portfolio-visits" role="status">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <strong id="portfolio-visit-total">165</strong> <span data-es="visitas">visits</span>
+            </p>
           </div>
           <h1 id="about-heading"><span data-es="Soy">I’m</span> <em>Iris.</em></h1>
           <p data-es="Soy desarrolladora y fundadora de StromStudios. Hago evaluaciones de seguridad autorizadas y construyo defensas para sistemas y comunidades. También trabajo con firmware, robótica y juegos en Roblox.">I’m a developer and the founder of StromStudios. I carry out authorized security assessments and build defenses for systems and communities. I also work on firmware, robotics and Roblox games.</p>
